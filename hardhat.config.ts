@@ -1,0 +1,28 @@
+import hardhatToolboxViemPlugin from "@nomicfoundation/hardhat-toolbox-viem";
+import { configVariable, defineConfig } from "hardhat/config";
+
+export default defineConfig({
+  plugins: [hardhatToolboxViemPlugin],
+  solidity: {
+    version: "0.8.28",
+  },
+  networks: {
+    sepolia: {
+      type: "http",
+      url: configVariable("SEPOLIA_RPC_URL"),
+      accounts: [configVariable("SEPOLIA_PRIVATE_KEY")],
+    },
+    arbitrumSepolia: {
+      type: "http",
+      url: configVariable("ARBITRUM_SEPOLIA_RPC_URL"),
+      chainId: 421614, 
+      accounts: [configVariable("SEPOLIA_PRIVATE_KEY")], 
+    },
+  },
+  verify: {
+    blockscout: {
+      enabled: false,
+    },
+  },
+
+});
